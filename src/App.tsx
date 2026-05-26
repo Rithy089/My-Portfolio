@@ -37,7 +37,7 @@ const TRANSLATIONS = {
   },
   kh: {
     available: "រួចរាល់សម្រាប់ការងារ",
-    heroTitle: "សួស្តី, ខ្ញុំជា",
+    heroTitle: "សួស្តី, ខ្ញុំឈ្មោះ",
     heroSub:
       "ខ្ញុំបង្កើតកម្មវិធីវែបដែលរួចរាល់សម្រាប់ផលិតកម្ម ដោយផ្តោតលើសមត្ថភាព កូដស្អាត និងបទពិសោធន៍អ្នកប្រើប្រាស់ដ៏ល្អ។",
     featuredProjects: "គម្រោងពិសេស",
@@ -60,6 +60,7 @@ const TRANSLATIONS = {
 
 const ME = {
   name: "Say Rithy",
+  nameKh: "សយ រិទ្ធី",
   title: { en: "IT & Website Developer", kh: "អ្នកអភិវឌ្ឍន៍ IT & គេហទំព័រ" },
   location: "Phnom Penh, Cambodia",
   email: "sayrithy089@gmail.com",
@@ -222,12 +223,24 @@ function Section({
             {title}
           </h2>
           {subtitle && (
-            <div className="mt-2 h-1 w-12 bg-linear-to-r from-sky-400 to-sky-600 rounded-full mx-auto sm:mt-3"></div>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mt-2 h-1 w-12 bg-linear-to-r from-sky-400 to-sky-600 rounded-full mx-auto sm:mt-3"
+            />
           )}
           {subtitle && (
-            <p className="mt-3 text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto sm:mt-4 sm:text-lg">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-3 text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto sm:mt-4 sm:text-lg"
+            >
               {subtitle}
-            </p>
+            </motion.p>
           )}
         </motion.div>
         <div>{children}</div>
@@ -246,6 +259,7 @@ export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [loading, setLoading] = useState(true);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const t = TRANSLATIONS[lang];
 
@@ -253,10 +267,25 @@ export default function App() {
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
     }
   }, [isDark]);
+
+  // Check for saved theme preference
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      setIsDark(true);
+    } else if (savedTheme === "light") {
+      setIsDark(false);
+    } else {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setIsDark(prefersDark);
+    }
+  }, []);
 
   const projects: Project[] = useMemo(
     () => [
@@ -361,6 +390,15 @@ export default function App() {
     return () => { document.body.style.overflow = "unset"; };
   }, [mobileMenuOpen]);
 
+  // Track mouse position for spotlight effect
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   return (
     <>
       {/* LOADING SCREEN */}
@@ -372,8 +410,17 @@ export default function App() {
         initial={{ opacity: 0 }}
         animate={{ opacity: loading ? 0 : 1 }}
         transition={{ duration: 0.5 }}
-        className="min-h-screen bg-linear-to-br from-slate-50 via-white to-sky-50/30 text-slate-800 font-sans overflow-x-hidden dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100"
+        className="min-h-screen bg-linear-to-br from-slate-50 via-white to-sky-50/30 text-slate-800 font-sans overflow-x-hidden dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100 relative"
       >
+        {/* Spotlight Cursor Effect (Desktop only) */}
+        <motion.div
+          className="fixed inset-0 pointer-events-none z-30 hidden lg:block"
+          animate={{
+            background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(14, 165, 233, 0.08), transparent 80%)`,
+          }}
+          transition={{ type: "tween", ease: "backOut", duration: 0.2 }}
+        />
+
         {/* HEADER */}
         <motion.header
           initial={{ y: 0 }}
@@ -387,9 +434,13 @@ export default function App() {
               whileHover={{ scale: 1.02 }}
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-linear-to-br from-sky-500 to-sky-700 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+                className="w-8 h-8 sm:w-10 sm:h-10 bg-linear-to-br from-sky-500 to-sky-700 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md"
+              >
                 <span className="text-white font-bold text-base sm:text-lg">SR</span>
-              </div>
+              </motion.div>
               <div>
                 <div className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-lg">{ME.name}</div>
                 <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">{ME.title[lang]}</div>
@@ -397,10 +448,11 @@ export default function App() {
             </motion.div>
 
             {/* Mobile Menu Button */}
-            <button
+            <motion.button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="sm:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative z-50"
               aria-label="Toggle menu"
+              whileTap={{ scale: 0.95 }}
             >
               <svg className="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
@@ -409,27 +461,28 @@ export default function App() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 )}
               </svg>
-            </button>
+            </motion.button>
 
             {/* Desktop Navigation */}
             <nav className="hidden sm:flex gap-2 items-center">
               {navLinks.map((link) => (
-                <a
+                <motion.a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.id)}
                   className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 border border-sky-200 bg-white/80 text-sky-700 hover:bg-sky-50 backdrop-blur-sm dark:border-sky-800 dark:bg-slate-900/80 dark:text-sky-400 dark:hover:bg-slate-800"
+                  whileHover={{ y: -2, scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {link.label[lang]}
-                </a>
+                </motion.a>
               ))}
               <Button href={ME.cvUrl} variant="outline">📄 CV</Button>
-              <Button href={`mailto:${ME.email}`}>{t.getInTouch}</Button>
 
               {/* Language Toggle */}
               <motion.button
                 onClick={() => setLang(lang === "en" ? "kh" : "en")}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.05, rotate: 5 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-3 py-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-medium hover:border-sky-300 hover:bg-sky-50 transition-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-600"
               >
@@ -439,12 +492,12 @@ export default function App() {
               {/* Dark Mode Toggle */}
               <motion.button
                 onClick={() => setIsDark(!isDark)}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.05, rotate: isDark ? 15 : -15 }}
                 whileTap={{ scale: 0.95 }}
                 className="p-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50 transition-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-600"
                 aria-label="Toggle dark mode"
               >
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {isDark ? (
                     <motion.svg
                       key="sun"
@@ -577,7 +630,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* HERO */}
-        <section className="relative overflow-hidden py-16 sm:py-24 px-4">
+        <section className="relative overflow-hidden py-12 sm:py-20 px-4">
           <div className="absolute inset-0 -z-10">
             <motion.div
               animate={{ x: [0, 30, -20, 0], y: [0, -50, 30, 0], scale: [1, 1.1, 0.9, 1] }}
@@ -591,14 +644,14 @@ export default function App() {
             />
           </div>
 
-          <div className="max-w-4xl mx-auto flex flex-col-reverse sm:flex-row items-center justify-between gap-10 sm:gap-16">
+          <div className="max-w-4xl mx-auto flex flex-col-reverse sm:flex-row items-center justify-between gap-8 sm:gap-12">
             {/* Text Side */}
             <div className="flex-1 text-center sm:text-left">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6"
+                className="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-5"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -611,19 +664,37 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight"
               >
                 {t.heroTitle}{" "}
-                <span className="bg-gradient-to-r from-sky-600 to-sky-800 bg-clip-text text-transparent">
-                  {ME.name}
-                </span>
+                {lang === "kh" ? (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
+                    className="inline-flex flex-wrap items-baseline gap-x-2 justify-center sm:justify-start"
+                  >
+                    <span className="font-khmer text-2xl sm:text-3xl md:text-4xl tracking-normal">
+                      {ME.nameKh}
+                    </span>
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
+                    className="bg-gradient-to-r from-sky-600 to-sky-800 bg-clip-text text-transparent"
+                  >
+                    {ME.name}
+                  </motion.span>
+                )}
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
-                className="mt-1 sm:mt-2 text-lg sm:text-2xl font-semibold text-slate-500 dark:text-slate-400"
+                className="mt-1 sm:mt-2 text-base sm:text-xl font-semibold text-slate-500 dark:text-slate-400"
               >
                 {ME.title[lang]}
               </motion.p>
@@ -632,7 +703,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+                className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed"
               >
                 {t.heroSub}
               </motion.p>
@@ -641,7 +712,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="mt-8 sm:mt-10 flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4"
+                className="mt-6 sm:mt-8 flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4"
               >
                 <Button href={ME.github} variant="outline">
                   <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
@@ -662,20 +733,29 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.2, type: "spring" }}
               className="shrink-0 flex flex-col items-center gap-3"
             >
-              <div className="relative">
+              <motion.div
+                className="relative"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-sky-400 to-sky-600 blur-sm opacity-30 scale-105" />
+                <motion.div
+                  className="absolute inset-0 rounded-full bg-gradient-to-br from-sky-400 to-sky-600 opacity-0"
+                  animate={{ opacity: [0, 0.2, 0] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                />
                 <img
                   src="/Me.webp"
                   alt={ME.name}
-                  className="relative w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-xl"
+                  className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-xl"
                 />
-              </div>
+              </motion.div>
               <div className="text-center">
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">{ME.name}</p>
-                <p className="text-xs text-slate-400 flex items-center justify-center gap-1 mt-0.5">
+                <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">{ME.name}</p>
+                <p className="text-[10px] sm:text-xs text-slate-400 flex items-center justify-center gap-1 mt-0.5">
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -691,34 +771,52 @@ export default function App() {
         <Section id="projects" title={t.featuredProjects} subtitle={t.projectsSub}>
           <div className="grid sm:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
             <AnimatePresence mode="wait">
-              {displayedProjects.map((p) => (
+              {displayedProjects.map((p, idx) => (
                 <Card key={p.title} className="flex flex-col h-full">
                   <div className="flex justify-between items-start mb-2 sm:mb-3">
                     <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">{p.title}</h3>
-                    <span className={cn(
-                      "text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:py-1 rounded-full shrink-0 ml-2",
-                      p.badge === "Live"
-                        ? "bg-green-100 text-green-700 border border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800"
-                        : "bg-amber-100 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800"
-                    )}>
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: idx * 0.1, type: "spring" }}
+                      className={cn(
+                        "text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:py-1 rounded-full shrink-0 ml-2",
+                        p.badge === "Live"
+                          ? "bg-green-100 text-green-700 border border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800"
+                          : "bg-amber-100 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800"
+                      )}
+                    >
                       {p.badge === "Live" ? t.live : t.private}
-                    </span>
+                    </motion.span>
                   </div>
                   <p className="text-sky-600 dark:text-sky-400 font-medium text-xs sm:text-sm mb-2">{p.oneLiner}</p>
                   <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">{p.impact}</p>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                    {p.stack.map((s) => (
-                      <Pill key={s}>{s}</Pill>
+                    {p.stack.map((s, i) => (
+                      <motion.span
+                        key={s}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.2 + i * 0.05 }}
+                      >
+                        <Pill>{s}</Pill>
+                      </motion.span>
                     ))}
                   </div>
                   <ul className="space-y-1.5 sm:space-y-2 mb-4 sm:mb-6 grow">
-                    {p.bullets.map((b) => (
-                      <li key={b} className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-1.5 sm:gap-2">
+                    {p.bullets.map((b, i) => (
+                      <motion.li
+                        key={b}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.3 + i * 0.05 }}
+                        className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-1.5 sm:gap-2"
+                      >
                         <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         <span className="flex-1">{b}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                   {p.live && (
@@ -750,6 +848,7 @@ export default function App() {
                 {showAllProjects ? t.showLess : t.viewMore(projects.length - 2)}
                 <motion.svg
                   animate={{ rotate: showAllProjects ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
                   className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
@@ -768,16 +867,32 @@ export default function App() {
             <Card className="bg-linear-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
               <h3 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4 dark:text-slate-100">{t.frontend}</h3>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {["React", "TypeScript", "Tailwind CSS", "Vite", "Next.js", "HTML5/CSS3"].map((s) => (
-                  <Pill key={s}>{s}</Pill>
+                {["React", "TypeScript", "Tailwind CSS", "Vite", "Next.js", "HTML5/CSS3"].map((s, i) => (
+                  <motion.div
+                    key={s}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <Pill>{s}</Pill>
+                  </motion.div>
                 ))}
               </div>
             </Card>
             <Card className="bg-linear-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
               <h3 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4 dark:text-slate-100">{t.backend}</h3>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {["Supabase", "PostgreSQL", "Node.js", "Telegram API", "Apps Script", "Git"].map((s) => (
-                  <Pill key={s}>{s}</Pill>
+                {["Supabase", "PostgreSQL", "Node.js", "Telegram API", "Apps Script", "Git"].map((s, i) => (
+                  <motion.div
+                    key={s}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <Pill>{s}</Pill>
+                  </motion.div>
                 ))}
               </div>
             </Card>
@@ -785,42 +900,50 @@ export default function App() {
         </Section>
 
         {/* CONTACT */}
-        <Section id="contact" title={t.getInTouch} subtitle={t.contactSub}>
-          <div className="max-w-2xl mx-auto px-2 sm:px-0">
-            <Card className="text-center">
-              <motion.div
-                className="w-12 h-12 sm:w-16 sm:h-16 bg-linear-to-br from-sky-500 to-sky-700 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg"
-                whileHover={{ rotate: 5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </motion.div>
-              <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2 dark:text-slate-100">{ME.name}</h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">{ME.title[lang]} • {ME.location}</p>
-              <div className="space-y-2 sm:space-y-3 text-left bg-slate-50 dark:bg-slate-800 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
-                <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <Section id="contact" title={t.getInTouch} subtitle={t.contactSub}>
+            <div className="max-w-2xl mx-auto px-2 sm:px-0">
+              <Card className="text-center">
+                <motion.div
+                  className="w-12 h-12 sm:w-16 sm:h-16 bg-linear-to-br from-sky-500 to-sky-700 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg"
+                  whileHover={{ rotate: 5, scale: 1.05 }}
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 300,
+                    duration: 2, 
+                    repeat: Infinity, 
+                    ease: "easeInOut",
+                    repeatType: "loop"
+                  }}
+                >
+                  <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <a href={`mailto:${ME.email}`} className="hover:text-sky-600 transition truncate">{ME.email}</a>
                 </motion.div>
-                <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <a href={`tel:${ME.phone}`} className="hover:text-sky-600 transition">{ME.phone}</a>
-                </motion.div>
-              </div>
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-                <Button href={ME.github} variant="outline">GitHub</Button>
-                <Button href={ME.linkedin} variant="outline">LinkedIn</Button>
-                <Button href={`mailto:${ME.email}`}>{t.emailMe}</Button>
-              </div>
-            </Card>
-          </div>
-        </Section>
+                <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2 dark:text-slate-100">{ME.name}</h3>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">{ME.title[lang]} • {ME.location}</p>
+                <div className="space-y-2 sm:space-y-3 text-left bg-slate-50 dark:bg-slate-800 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
+                  <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
+                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <a href={`mailto:${ME.email}`} className="hover:text-sky-600 transition truncate">{ME.email}</a>
+                  </motion.div>
+                  <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
+                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <a href={`tel:${ME.phone}`} className="hover:text-sky-600 transition">{ME.phone}</a>
+                  </motion.div>
+                </div>
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+                  <Button href={ME.github} variant="outline">GitHub</Button>
+                  <Button href={ME.linkedin} variant="outline">LinkedIn</Button>
+                  <Button href={`mailto:${ME.email}`}>{t.emailMe}</Button>
+                </div>
+              </Card>
+            </div>
+          </Section>
 
         {/* FOOTER */}
         <motion.footer
