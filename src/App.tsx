@@ -61,8 +61,9 @@ const TRANSLATIONS = {
 const ME = {
   name: "Say Rithy",
   nameKh: "សយ រិទ្ធី",
-  title: { en: "IT & Website Developer", kh: "អ្នកអភិវឌ្ឍន៍ IT & គេហទំព័រ" },
   location: "Phnom Penh, Cambodia",
+  locationKh: "ភ្នំពេញ, កម្ពុជា",
+  title: { en: "IT & Website Developer", kh: "អ្នកអភិវឌ្ឍន៍ IT & គេហទំព័រ" },
   email: "sayrithy089@gmail.com",
   phone: "+855 (0)71 393 5400",
   github: "https://github.com/Rithy089",
@@ -442,7 +443,9 @@ export default function App() {
                 <span className="text-white font-bold text-base sm:text-lg">SR</span>
               </motion.div>
               <div>
-                <div className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-lg">{ME.name}</div>
+                <div className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-lg">
+                  {lang === "kh" ? ME.nameKh : ME.name}
+                </div>
                 <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">{ME.title[lang]}</div>
               </div>
             </motion.div>
@@ -561,9 +564,13 @@ export default function App() {
                     </svg>
                   </button>
                   <div className="mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <div className="font-semibold text-slate-800 dark:text-slate-100">{ME.name}</div>
+                    <div className="font-semibold text-slate-800 dark:text-slate-100">
+                      {lang === "kh" ? ME.nameKh : ME.name}
+                    </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{ME.title[lang]}</div>
-                    <div className="text-xs text-slate-400 mt-2">{ME.location}</div>
+                    <div className="text-xs text-slate-400 mt-2">
+                      {lang === "kh" ? ME.locationKh : ME.location}
+                    </div>
                   </div>
                   <div className="flex flex-col gap-2 flex-1">
                     {navLinks.map((link) => (
@@ -754,13 +761,15 @@ export default function App() {
                 />
               </motion.div>
               <div className="text-center">
-                <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">{ME.name}</p>
+                <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  {lang === "kh" ? ME.nameKh : ME.name}
+                </p>
                 <p className="text-[10px] sm:text-xs text-slate-400 flex items-center justify-center gap-1 mt-0.5">
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  {ME.location}
+                  {lang === "kh" ? ME.locationKh : ME.location}
                 </p>
               </div>
             </motion.div>
@@ -900,50 +909,54 @@ export default function App() {
         </Section>
 
         {/* CONTACT */}
-          <Section id="contact" title={t.getInTouch} subtitle={t.contactSub}>
-            <div className="max-w-2xl mx-auto px-2 sm:px-0">
-              <Card className="text-center">
-                <motion.div
-                  className="w-12 h-12 sm:w-16 sm:h-16 bg-linear-to-br from-sky-500 to-sky-700 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg"
-                  whileHover={{ rotate: 5, scale: 1.05 }}
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{ 
-                    type: "spring", 
-                    stiffness: 300,
-                    duration: 2, 
-                    repeat: Infinity, 
-                    ease: "easeInOut",
-                    repeatType: "loop"
-                  }}
-                >
-                  <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <Section id="contact" title={t.getInTouch} subtitle={t.contactSub}>
+          <div className="max-w-2xl mx-auto px-2 sm:px-0">
+            <Card className="text-center">
+              <motion.div
+                className="w-12 h-12 sm:w-16 sm:h-16 bg-linear-to-br from-sky-500 to-sky-700 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg"
+                whileHover={{ rotate: 5, scale: 1.05 }}
+                animate={{ y: [0, -5, 0] }}
+                transition={{ 
+                  type: "spring", 
+                  stiffness: 300,
+                  duration: 2, 
+                  repeat: Infinity, 
+                  ease: "easeInOut",
+                  repeatType: "loop"
+                }}
+              >
+                <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </motion.div>
+              <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2 dark:text-slate-100">
+                {lang === "kh" ? ME.nameKh : ME.name}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">
+                {ME.title[lang]} • {lang === "kh" ? ME.locationKh : ME.location}
+              </p>
+              <div className="space-y-2 sm:space-y-3 text-left bg-slate-50 dark:bg-slate-800 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
+                <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
+                  <a href={`mailto:${ME.email}`} className="hover:text-sky-600 transition truncate">{ME.email}</a>
                 </motion.div>
-                <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2 dark:text-slate-100">{ME.name}</h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">{ME.title[lang]} • {ME.location}</p>
-                <div className="space-y-2 sm:space-y-3 text-left bg-slate-50 dark:bg-slate-800 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
-                  <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    <a href={`mailto:${ME.email}`} className="hover:text-sky-600 transition truncate">{ME.email}</a>
-                  </motion.div>
-                  <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                    <a href={`tel:${ME.phone}`} className="hover:text-sky-600 transition">{ME.phone}</a>
-                  </motion.div>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-                  <Button href={ME.github} variant="outline">GitHub</Button>
-                  <Button href={ME.linkedin} variant="outline">LinkedIn</Button>
-                  <Button href={`mailto:${ME.email}`}>{t.emailMe}</Button>
-                </div>
-              </Card>
-            </div>
-          </Section>
+                <motion.div className="flex items-center gap-2 sm:gap-3 text-slate-700 dark:text-slate-300 text-sm sm:text-base" whileHover={{ x: 5 }}>
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <a href={`tel:${ME.phone}`} className="hover:text-sky-600 transition">{ME.phone}</a>
+                </motion.div>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+                <Button href={ME.github} variant="outline">GitHub</Button>
+                <Button href={ME.linkedin} variant="outline">LinkedIn</Button>
+                <Button href={`mailto:${ME.email}`}>{t.emailMe}</Button>
+              </div>
+            </Card>
+          </div>
+        </Section>
 
         {/* FOOTER */}
         <motion.footer
@@ -952,7 +965,7 @@ export default function App() {
           viewport={{ once: true }}
           className="text-center py-8 sm:py-12 text-xs sm:text-sm text-slate-400 border-t border-slate-100 dark:border-slate-800 px-4"
         >
-          <p>© {new Date().getFullYear()} {ME.name}. {t.footer}</p>
+          <p>© {new Date().getFullYear()} {lang === "kh" ? ME.nameKh : ME.name}. {t.footer}</p>
         </motion.footer>
       </motion.div>
     </>
