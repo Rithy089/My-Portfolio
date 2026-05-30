@@ -89,7 +89,7 @@ const PROJECTS_DATA: Project[] = [
       "Performance optimized with lazy loading",
       "Real domain deployment & SSL",
     ],
-    live: "https://momoco-kh.com",
+    live: "https://momoco-neon.vercel.app/",
     badge: "Live",
   },
   {
