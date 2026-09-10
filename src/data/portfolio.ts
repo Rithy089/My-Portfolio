@@ -14,7 +14,7 @@ export type Project = {
   liveUrl: string;
   liveLabel: string;
   repositoryUrl?: string;
-  visual: "momoco" | "shop";
+  visual: "momoco" | "shop" | "game";
   image: string;
   imageAlt: string;
 };
@@ -93,31 +93,102 @@ export const projects: Project[] = [
       "Momoco Vercel preview showing its Khmer navigation and red-and-gold skincare hero banner",
   },
   {
-    title: "ShopEasy Product Catalog",
-    kicker: "Responsive bilingual storefront demo",
+    title: "BobbyGames",
+    kicker: "Cambodian-inspired browser arcade",
     summary:
-      "A working smartphone catalog focused on responsive product discovery and a clear bilingual browsing experience.",
+      "A Cambodian-inspired browser mini-game platform combining original arcade experiences with Khmer cultural details, English/Khmer support, and responsive gameplay.",
     purpose:
-      "Practice building an approachable storefront interface that helps visitors scan, filter, and compare products.",
-    role: "I built the responsive layout, product rendering, brand filters, language switcher, and detail modal in vanilla web technologies.",
-    stack: ["HTML", "CSS", "JavaScript", "Responsive Design", "Vercel"],
+      "Create original browser games that feel locally distinctive while remaining easy to discover, understand, and play across desktop and mobile devices.",
+    role: "I designed and built the portal and four playable games, including game logic, canvas rendering, bilingual UI, responsive controls, local progress, testing, and deployment.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Canvas API",
+      "i18next",
+      "Vitest",
+    ],
     features: [
-      "English and Khmer interface switching",
-      "Brand filters and generated product cards",
-      "Keyboard-operable product detail dialogs",
+      "Four original Cambodia-inspired games",
+      "Keyboard, pointer, and touch-friendly controls",
+      "English/Khmer content with light, dark, and system themes",
+      "Guest progress, favorites, achievements, and local best scores",
     ],
     engineering:
-      "The project keeps the interaction model dependency-free and generates the catalog from structured JavaScript data.",
+      "Reusable game contracts isolate rules, rendering, input, audio, and cleanup, while unit and browser tests cover scoring, controls, accessibility, and responsive behavior.",
     outcome:
-      "The public demo is available and its browsing, filters, language switcher, and product details are working.",
+      "The public deployment currently supports guest play and device-local progress and scores. Supabase-backed accounts and global rankings are not part of the verified live experience.",
+    status: "Completed demo",
+    liveUrl: "https://bobbygames.vercel.app/",
+    liveLabel: "Play Now",
+    repositoryUrl: "https://github.com/Rithy089/Bobbygames",
+    visual: "game",
+    image: "/projects/bobbygames.webp",
+    imageAlt:
+      "BobbyGames homepage showing its dark Cambodian-inspired arcade dashboard, Mango Catch hero, and colorful original game cards",
+  },
+  {
+    title: "Pocket Arcade",
+    kicker: "Twelve-game browser arcade",
+    summary:
+      "A lightweight browser arcade built for quick breaks, with 12 distinct mini-games, clear game discovery, responsive controls, and device-local favorites.",
+    purpose:
+      "Offer instant, low-friction play with no downloads, paywalls, or account requirement.",
+    role: "I built the arcade interface and 12 game implementations, including reusable game logic, keyboard and touch controls, search, category filters, random selection, local favorites, testing, and deployment.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vinext",
+      "Vite",
+      "Tailwind CSS",
+      "Local Storage",
+    ],
+    features: [
+      "12 playable puzzle, arcade, brain, strategy, and quick-play games",
+      "Search, category filters, and Surprise Me discovery",
+      "Keyboard and touch controls with accessible game dialogs",
+      "Device-local favorites with no sign-up",
+    ],
+    engineering:
+      "Shared pure game-logic helpers keep board behavior testable, while each game mounts in a focused dialog with isolated restart state and responsive controls.",
+    outcome:
+      "The public deployment provides all 12 games without downloads or sign-up, with working category discovery and favorites stored on the visitor's device.",
+    status: "Completed demo",
+    liveUrl: "https://pocket-arcade-eta.vercel.app/",
+    liveLabel: "Play Now",
+    repositoryUrl: "https://github.com/Rithy089/pocket-arcade",
+    visual: "game",
+    image: "/projects/pocket-arcade.webp",
+    imageAlt:
+      "Pocket Arcade homepage showing its white-and-purple game library with 2048, Snake, Memory Match, and Tic Tac Toe cards",
+  },
+  {
+    title: "BobbyShop — 2026 Collection",
+    kicker: "Bilingual smartphone discovery experience",
+    summary:
+      "A polished, responsive smartphone catalog for discovering, filtering, comparing, and inquiring about current devices in English or Khmer.",
+    purpose:
+      "Create a clear, locally relevant browsing experience for customers in Phnom Penh with manufacturer-sourced details and a direct Telegram inquiry path.",
+    role: "I redesigned and built the static storefront, structured product rendering, bilingual content, search, filters, sorting, comparison, accessible dialogs, responsive interactions, and deployment.",
+    stack: ["HTML", "CSS", "JavaScript", "Responsive Design", "Vercel"],
+    features: [
+      "Search, brand filtering, and product sorting",
+      "Side-by-side comparison for up to three phones",
+      "Product detail dialogs and Telegram inquiries",
+      "English and Khmer interface switching",
+    ],
+    engineering:
+      "The experience stays dependency-free, renders its six-product catalog from structured JavaScript data, hosts its assets and fonts locally, and adapts animation for reduced-motion preferences.",
+    outcome:
+      "The deployed BobbyShop demo provides a working six-product catalog with search, filtering, sorting, comparison, product details, bilingual content, and inquiry links. Displayed prices are launch references, not verified local selling prices.",
     status: "Completed demo",
     liveUrl: "https://shop-easy-red.vercel.app/",
     liveLabel: "View Live Demo",
     repositoryUrl: "https://github.com/Rithy089/ShopEasy",
     visual: "shop",
-    image: "/projects/shopeasy.webp",
+    image: "/projects/bobbyshop.webp",
     imageAlt:
-      "ShopEasy live demo showing its navigation, language controls, and purple smartphone storefront hero",
+      "BobbyShop 2026 collection homepage showing its navigation, bilingual control, upgrade message, and iPhone 17 Pro showcase",
   },
 ];
 
@@ -269,27 +340,74 @@ export const projectTranslationsKm: Record<string, ProjectTranslation> = {
     imageAlt:
       "ការសាកល្បងវេបសាយ Momoco លើ Vercel ដែលបង្ហាញម៉ឺនុយភាសាខ្មែរ និងផ្ទាំងផលិតផលពណ៌ក្រហមនិងមាស",
   },
-  "ShopEasy Product Catalog": {
-    title: "កាតាឡុកផលិតផល ShopEasy",
-    kicker: "គំរូហាងអនឡាញពីរភាសាដែលឆ្លើយតបល្អ",
+  BobbyGames: {
+    title: "BobbyGames — ហ្គេម Arcade បែបខ្មែរ",
+    kicker: "វេទិកា Mini-game ដែលបំផុសគំនិតពីកម្ពុជា",
     summary:
-      "កាតាឡុកស្មាតហ្វូនដែលដំណើរការបាន ដោយផ្តោតលើការស្វែងរកផលិតផល និងបទពិសោធន៍ប្រើប្រាស់ពីរភាសាដែលងាយយល់។",
+      "វេទិកា Mini-game លើ Browser បែបខ្មែរ ដែលរួមបញ្ចូលហ្គេម Arcade ដើមៗ ព័ត៌មានវប្បធម៌ខ្មែរ ភាសាអង់គ្លេស/ខ្មែរ និងការលេងដែលឆ្លើយតបល្អលើឧបករណ៍ផ្សេងៗ។",
     purpose:
-      "អនុវត្តការបង្កើតផ្ទៃប្រើប្រាស់ហាងអនឡាញដែលជួយឱ្យអ្នកទស្សនាងាយមើល ត្រង និងប្រៀបធៀបផលិតផល។",
-    role: "ខ្ញុំបានបង្កើតប្លង់ឆ្លើយតប ការបង្ហាញផលិតផល តម្រងតាមម៉ាក ប៊ូតុងប្តូរភាសា និងប្រអប់ព័ត៌មានលម្អិត ដោយប្រើបច្ចេកវិទ្យាវេបមូលដ្ឋាន។",
+      "បង្កើតហ្គេមលើ Browser ដែលមានអត្តសញ្ញាណកម្ពុជា និងងាយស្រួលស្វែងរក យល់ និងលេងទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទ។",
+    role: "ខ្ញុំបានរចនា និងអភិវឌ្ឍវេទិកា និងហ្គេមដែលអាចលេងបានចំនួន ៤ រួមមាន Logic ហ្គេម ការបង្ហាញតាម Canvas ផ្ទៃប្រើប្រាស់ពីរភាសា Controls ដែលឆ្លើយតប ទិន្នន័យក្នុងឧបករណ៍ ការធ្វើតេស្ត និងការដាក់ឱ្យដំណើរការ។",
     features: [
-      "ប្តូរផ្ទៃប្រើប្រាស់រវាងភាសាអង់គ្លេស និងខ្មែរ",
-      "តម្រងតាមម៉ាក និងកាតផលិតផលដែលបង្កើតពីទិន្នន័យ",
-      "ប្រអប់ព័ត៌មានលម្អិតផលិតផលដែលអាចប្រើដោយក្តារចុច",
+      "ហ្គេមដើមៗបែបកម្ពុជាចំនួន ៤",
+      "Controls សម្រាប់ក្តារចុច Pointer និង Touch",
+      "មាតិកាអង់គ្លេស/ខ្មែរ ជាមួយ Theme ភ្លឺ ងងឹត និងតាមប្រព័ន្ធ",
+      "ដំណើរការជាភ្ញៀវ Favorites សមិទ្ធផល និងពិន្ទុល្អបំផុតក្នុងឧបករណ៍",
     ],
     engineering:
-      "គម្រោងនេះរក្សាអន្តរកម្មដោយមិនពឹងលើ Library ខាងក្រៅ និងបង្កើតកាតាឡុកពីទិន្នន័យ JavaScript ដែលមានរចនាសម្ព័ន្ធ។",
+      "Game contract ដែលអាចប្រើឡើងវិញ បែងចែក Rules, Rendering, Input, Audio និង Cleanup ខណៈ Unit និង Browser tests គ្របដណ្តប់ Scoring, Controls, Accessibility និង Responsive behavior។",
     outcome:
-      "គំរូសាធារណៈអាចប្រើបាន ហើយការមើលផលិតផល តម្រង ប្តូរភាសា និងព័ត៌មានលម្អិតដំណើរការត្រឹមត្រូវ។",
+      "ការដាក់ដំណើរការសាធារណៈបច្ចុប្បន្នគាំទ្រការលេងជាភ្ញៀវ និងរក្សាដំណើរការ និងពិន្ទុក្នុងឧបករណ៍។ Account ដែលភ្ជាប់ Supabase និងចំណាត់ថ្នាក់សកល មិនមែនជាផ្នែកនៃបទពិសោធន៍ផ្ទាល់ដែលបានផ្ទៀងផ្ទាត់ទេ។",
+    status: "គំរូដែលបានបញ្ចប់",
+    liveLabel: "លេងឥឡូវនេះ",
+    imageAlt:
+      "ទំព័រដើម BobbyGames ដែលបង្ហាញផ្ទាំង Arcade ពណ៌ងងឹតបែបកម្ពុជា ផ្ទាំង Mango Catch និងកាតហ្គេមដើមៗចម្រុះពណ៌",
+  },
+  "Pocket Arcade": {
+    title: "Pocket Arcade",
+    kicker: "Arcade លើ Browser ដែលមានហ្គេម ១២",
+    summary:
+      "Arcade លើ Browser សម្រាប់ពេលសម្រាកខ្លីៗ ដែលមាន Mini-game ខុសៗគ្នាចំនួន ១២ ការស្វែងរកហ្គេមច្បាស់ Controls ដែលឆ្លើយតប និង Favorites ក្នុងឧបករណ៍។",
+    purpose:
+      "ផ្តល់ការលេងភ្លាមៗដោយមិនត្រូវទាញយក មិនមាន Paywall និងមិនតម្រូវឱ្យបង្កើត Account។",
+    role: "ខ្ញុំបានអភិវឌ្ឍផ្ទៃ Arcade និងហ្គេមចំនួន ១២ រួមមាន Game logic ដែលអាចប្រើឡើងវិញ Controls សម្រាប់ក្តារចុច និង Touch ការស្វែងរក តម្រងប្រភេទ ការជ្រើសរើសចៃដន្យ Favorites ក្នុងឧបករណ៍ ការធ្វើតេស្ត និងការដាក់ឱ្យដំណើរការ។",
+    features: [
+      "ហ្គេមដែលអាចលេងបានចំនួន ១២ ក្នុងប្រភេទ Puzzle, Arcade, Brain, Strategy និង Quick Play",
+      "ស្វែងរក តម្រងតាមប្រភេទ និងមុខងារ Surprise Me",
+      "Controls សម្រាប់ក្តារចុច និង Touch ជាមួយ Dialog ហ្គេមដែលអាចចូលប្រើបាន",
+      "រក្សា Favorites ក្នុងឧបករណ៍ដោយមិនត្រូវចុះឈ្មោះ",
+    ],
+    engineering:
+      "Helper សម្រាប់ Game logic ដែលមិនពឹង UI ធ្វើឱ្យការធ្វើតេស្ត Board behavior ងាយស្រួល ខណៈហ្គេមនីមួយៗបើកក្នុង Dialog ដាច់ដោយឡែក ជាមួយ Restart state និង Responsive controls។",
+    outcome:
+      "ការដាក់ដំណើរការសាធារណៈផ្តល់ហ្គេមទាំង ១២ ដោយមិនត្រូវទាញយក ឬចុះឈ្មោះ ជាមួយការស្វែងរកតាមប្រភេទ និង Favorites ដែលរក្សាទុកក្នុងឧបករណ៍អ្នកទស្សនា។",
+    status: "គំរូដែលបានបញ្ចប់",
+    liveLabel: "លេងឥឡូវនេះ",
+    imageAlt:
+      "ទំព័រដើម Pocket Arcade ដែលបង្ហាញបណ្ណាល័យហ្គេមពណ៌សនិងស្វាយ ជាមួយកាត 2048, Snake, Memory Match និង Tic Tac Toe",
+  },
+  "BobbyShop — 2026 Collection": {
+    title: "BobbyShop — ជម្រើសឆ្នាំ ២០២៦",
+    kicker: "បទពិសោធន៍ស្វែងរកស្មាតហ្វូនពីរភាសា",
+    summary:
+      "កាតាឡុកស្មាតហ្វូនទំនើបដែលឆ្លើយតបល្អ ជួយអ្នកទស្សនាស្វែងរក ត្រង តម្រៀប ប្រៀបធៀប និងសាកសួរអំពីឧបករណ៍ជាភាសាអង់គ្លេស ឬខ្មែរ។",
+    purpose:
+      "បង្កើតបទពិសោធន៍ស្វែងរកផលិតផលដែលច្បាស់ និងសមស្របសម្រាប់អ្នកប្រើប្រាស់នៅភ្នំពេញ ដោយមានព័ត៌មានយោងពីក្រុមហ៊ុនផលិត និងផ្លូវទាក់ទងផ្ទាល់តាម Telegram។",
+    role: "ខ្ញុំបានរចនា និងអភិវឌ្ឍហាង Static នេះឡើងវិញ រួមមានការបង្ហាញផលិតផលពីទិន្នន័យ មាតិកាពីរភាសា ការស្វែងរក ត្រង តម្រៀប ប្រៀបធៀប ប្រអប់ព័ត៌មានលម្អិត អន្តរកម្ម Responsive និងការដាក់ឱ្យដំណើរការ។",
+    features: [
+      "ស្វែងរក ត្រងតាមម៉ាក និងតម្រៀបផលិតផល",
+      "ប្រៀបធៀបទូរស័ព្ទរហូតដល់ ៣ គ្រឿង",
+      "ព័ត៌មានលម្អិតផលិតផល និងការសាកសួរតាម Telegram",
+      "ប្តូរផ្ទៃប្រើប្រាស់រវាងភាសាអង់គ្លេស និងខ្មែរ",
+    ],
+    engineering:
+      "គម្រោងនេះដំណើរការដោយមិនពឹងលើ Runtime dependency បង្កើតកាតាឡុកផលិតផល ៦ មុខពីទិន្នន័យ JavaScript ដែលមានរចនាសម្ព័ន្ធ រក្សា Asset និង Font ក្នុងគម្រោង និងកែសម្រួលចលនាតាមការកំណត់ Reduced Motion។",
+    outcome:
+      "គំរូសាធារណៈ BobbyShop អាចប្រើបានជាមួយការស្វែងរក ត្រង តម្រៀប ប្រៀបធៀប ព័ត៌មានលម្អិត មាតិកាពីរភាសា និងតំណសាកសួរ។ តម្លៃដែលបង្ហាញគឺជាតម្លៃចាប់ផ្តើមយោង មិនមែនជាតម្លៃលក់ក្នុងស្រុកដែលបានផ្ទៀងផ្ទាត់ទេ។",
     status: "គំរូដែលបានបញ្ចប់",
     liveLabel: "មើលគំរូផ្ទាល់",
     imageAlt:
-      "គំរូ ShopEasy ដែលបង្ហាញម៉ឺនុយ ប៊ូតុងភាសា និងផ្ទាំងហាងស្មាតហ្វូនពណ៌ស្វាយ",
+      "ទំព័រដើម BobbyShop ជម្រើសឆ្នាំ ២០២៦ ដែលបង្ហាញម៉ឺនុយ ប៊ូតុងពីរភាសា សារអំពីការដំឡើងថ្មី និងផ្ទាំង iPhone 17 Pro",
   },
 };
 

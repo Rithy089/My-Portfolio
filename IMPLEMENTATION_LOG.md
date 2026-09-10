@@ -171,8 +171,32 @@
 - Updated the preferred displayed name and all public metadata from `Rithy Say` to `Say Rithy`; Khmer uses `សយ រិទ្ធី`.
 - Applied Battambang as the site-wide typeface, including English text, metadata-style labels, buttons, project cards, and footer content.
 - Restored a flag-enhanced language control with inline SVG icons: Cambodia flag + `KH` from English and US flag + `EN` from Khmer. Keeping the icons inside the React bundle avoids both system emoji limitations and stale public-asset server paths.
+
+## BobbyShop project refresh (September 11, 2026)
+
+- Reviewed the current public GitHub repository and Vercel deployment for the former ShopEasy project.
+- Updated the featured-project identity to `BobbyShop — 2026 Collection` while preserving its existing public repository and deployment links.
+- Rewrote the English and Khmer case-study content to reflect the current six-product catalog, search, brand filtering, sorting, comparison, accessible product dialogs, bilingual interface, Telegram inquiry path, local assets and fonts, and reduced-motion behavior.
+- Kept the project accurately labeled as a completed static demo and clarified that displayed prices are manufacturer launch references rather than verified local selling prices.
+- Replaced the outdated ShopEasy preview artwork with the supplied BobbyShop 2026 homepage screenshot.
+- Live deployment check: HTTP 200; BobbyShop title and branding present; six products rendered; search, filters, sorting, comparison controls, product dialogs, bilingual switching, and inquiry links present; all inspected images loaded; no desktop horizontal overflow.
+- Portfolio browser check: updated English and Khmer case-study text rendered correctly; preview image loaded at 1600×1000; no horizontal overflow at 1280×800 or 390×844.
+- Asset optimization: cropped the supplied screenshot to the card's 16:10 ratio and compressed it from 966,558 bytes to 62,610 bytes as WebP.
+- Verification: `npm run lint`, `npx tsc -b --pretty false`, `npm run build`, and `git diff --check` passed. Production output: HTML 3.65 kB (1.18 kB gzip), CSS 38.55 kB (9.03 kB gzip), JavaScript 366.06 kB (114.90 kB gzip).
 - Added Khmer content for public and private project case studies, project states and controls, experience roles and contributions, skill categories, education, profile details, section labels, footer text, cursor labels, and accessibility navigation labels.
 - Removed the exit/wait transition around the rotating role so language changes update the name and role together without showing the previous language.
 - Updated the browser title immediately for the selected language.
 - Browser verification: Battambang loaded and was the computed font on the body, hero heading, project metadata, section labels, and footer; known untranslated interface phrases were absent in Khmer mode.
 - Mobile verification at 390x844: the wider flag control fits beside the menu, Khmer hero text remains visible, and horizontal overflow is zero.
+
+## Game projects and hero-photo update (September 11, 2026)
+
+- Inspected the portfolio instructions, typed project data, shared project-card component, current responsive styles, Git status, and existing uncommitted BobbyShop work before editing.
+- Reviewed the current BobbyGames repository and live deployment. Added only verified guest-facing behavior: four original Cambodia-inspired games, English/Khmer content, responsive keyboard/pointer/touch controls, themes, favorites, achievements, guest progress, and device-local best scores. The entry explicitly does not claim configured live accounts or global rankings.
+- Reviewed the separate Pocket Arcade repository and live deployment. Added its verified 12-game catalog, categories, search, random selection, responsive controls, accessible dialogs, and device-local favorites without conflating it with BobbyGames.
+- Added working `Play Now` and `Source Code` links for both projects; all four destinations returned HTTP 200.
+- Captured fresh 1600×1000 screenshots from both live homepages and compressed them to WebP: BobbyGames 156,838 bytes and Pocket Arcade 72,184 bytes.
+- Reduced the desktop hero profile frame from 350px to 275px (about 21%), including proportional shadow, corner, header, footer, and coordinate spacing adjustments. Tablet and mobile use gentler 300px and 290px caps.
+- Browser verification: four public projects rendered without duplicates; screenshots loaded at 16:10; English and Khmer project content rendered; desktop cards used two columns; tablet and mobile cards used one column; no horizontal overflow at 1280×800, 768×1024, or 390×844.
+- Existing navigation remained fragment-free and correctly activated Work and Experience after scrolling. Existing dark theme, motion, focusable links, and reduced-motion rules were preserved.
+- Verification: `npm run lint`, `npx tsc -b --pretty false`, `npm run build`, and `git diff --check` passed. Production output: HTML 3.65 kB (1.18 kB gzip), CSS 38.58 kB (9.06 kB gzip), JavaScript 375.00 kB (116.98 kB gzip).
