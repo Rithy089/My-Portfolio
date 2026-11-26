@@ -1973,27 +1973,31 @@ svg {
 }
 
 .custom-cursor {
+  --cursor-color: var(--accent);
+  --cursor-label-color: var(--page);
   position: fixed;
   top: 0;
   left: 0;
   z-index: 999;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
   pointer-events: none;
   will-change: transform;
 }
 
-.custom-cursor {
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
+#root:has(.section--contact:hover):not(:has(.contact-actions a:hover)) > .custom-cursor {
+  --cursor-color: #000;
+  --cursor-label-color: var(--accent);
 }
 
 .cursor-shape {
   width: 20px;
   height: 20px;
   overflow: visible;
-  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.38));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cursor-color) 38%, transparent));
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--cursor-color);
   stroke-linecap: square;
   stroke-width: 1.2;
 }
@@ -2004,8 +2008,8 @@ svg {
   left: 14px;
   display: none;
   padding: 4px 5px;
-  background: var(--accent);
-  color: var(--page);
+  background: var(--cursor-color);
+  color: var(--cursor-label-color);
   font:
     800 0.48rem/1 ui-monospace,
     monospace;
