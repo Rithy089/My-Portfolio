@@ -1,6 +1,6 @@
 # Say Rithy - Portfolio
 
-A recruiter-focused personal portfolio for Say Rithy, a web developer based in Phnom Penh, Cambodia. The site presents verified professional experience, selected web projects, grouped technical skills, education wording from the current CV, and direct contact links.
+A recruiter-focused personal portfolio for Say Rithy, a web developer based in Phnom Penh, Cambodia. The site presents verified professional experience, selected web projects, grouped technical skills, education, and direct contact links.
 
 ## Stack
 
@@ -31,7 +31,7 @@ There is currently no automated test suite.
 ## Project structure
 
 ```text
-public/                 Static CV, portrait, favicon, robots, and sitemap
+public/                 Portrait, favicon, robots, and sitemap
 src/data/portfolio.ts  Verified portfolio content and supporting types
 src/App.tsx             Page structure and progressive interactions
 src/App.css             Design system, responsive layout, cursor, and motion

@@ -97,7 +97,6 @@ const copy = {
     heroSummary: profile.summary,
     viewWork: "View my work",
     contactMe: "Contact me",
-    downloadCv: "Download CV",
     workTitle: "Featured projects",
     workSubtitle:
       "Public builds and selected private systems that show how I approach interfaces, data, and real workflows.",
@@ -105,8 +104,7 @@ const copy = {
     experienceSubtitle:
       "Practical contributions across frontend delivery, integrations, and team development.",
     skillsTitle: "Technical skills",
-    skillsSubtitle:
-      "Technologies supported by my work, public code, and current CV.",
+    skillsSubtitle: "Technologies I use in my work and public projects.",
     aboutTitle: "Developer mindset",
     aboutSubtitle:
       "I care about the layer between a good interface and a dependable workflow.",
@@ -161,7 +159,6 @@ const copy = {
       menu: "MENU",
       view: "VIEW",
       open: "OPEN",
-      save: "SAVE",
       mail: "MAIL",
       scroll: "SCROLL",
     },
@@ -184,7 +181,6 @@ const copy = {
       "ខ្ញុំបង្កើតកម្មវិធីវេបដែលឆ្លើយតបល្អ មានស្ថេរភាព និងផ្តោតលើអ្នកប្រើប្រាស់ ជាមួយការភ្ជាប់ Backend ស្វ័យប្រវត្តិកម្ម និងការដាក់ឱ្យដំណើរការ។",
     viewWork: "មើលគម្រោង",
     contactMe: "ទាក់ទងខ្ញុំ",
-    downloadCv: "ទាញយក CV",
     workTitle: "គម្រោងសំខាន់ៗ",
     workSubtitle:
       "គម្រោងសាធារណៈ និងប្រព័ន្ធឯកជនដែលបង្ហាញពីរបៀបខ្ញុំធ្វើការជាមួយផ្ទៃប្រើប្រាស់ ទិន្នន័យ និងលំហូរការងារជាក់ស្តែង។",
@@ -193,7 +189,7 @@ const copy = {
       "ការងារផ្នែក Frontend ការភ្ជាប់ប្រព័ន្ធ និងការអភិវឌ្ឍជាក្រុម។",
     skillsTitle: "ជំនាញបច្ចេកទេស",
     skillsSubtitle:
-      "បច្ចេកវិទ្យាដែលមានភស្តុតាងពីការងារ កូដសាធារណៈ និង CV បច្ចុប្បន្ន។",
+      "បច្ចេកវិទ្យាដែលខ្ញុំប្រើក្នុងការងារ និងគម្រោងសាធារណៈ។",
     aboutTitle: "របៀបគិតរបស់អ្នកអភិវឌ្ឍន៍",
     aboutSubtitle:
       "ខ្ញុំយកចិត្តទុកដាក់លើការភ្ជាប់រវាង UI ល្អ និងលំហូរការងារដែលអាចទុកចិត្តបាន។",
@@ -248,7 +244,6 @@ const copy = {
       menu: "ម៉ឺនុយ",
       view: "មើល",
       open: "បើក",
-      save: "រក្សា",
       mail: "អ៊ីមែល",
       scroll: "ចុះ",
     },
@@ -1035,10 +1030,6 @@ function App() {
                 className="hero-links"
                 variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
               >
-                <a href={profile.cv} download data-cursor={text.cursor.save}>
-                  {text.downloadCv}
-                  <span aria-hidden="true">↓</span>
-                </a>
                 <a
                   href={profile.github}
                   target="_blank"

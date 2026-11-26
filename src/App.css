@@ -1,3 +1,31 @@
+/* Scale the Khmer glyphs without changing the Latin text in mixed-language copy. */
+@font-face {
+  font-family: "Battambang Khmer";
+  src: url(https://fonts.gstatic.com/s/battambang/v26/uk-mEGe7raEw-HjkzZabPnmp4hxx.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Battambang Khmer";
+  src: url(https://fonts.gstatic.com/s/battambang/v26/uk-lEGe7raEw-HjkzZabNsmM9yhQ87ZK.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Battambang Khmer";
+  src: url(https://fonts.gstatic.com/s/battambang/v26/uk-lEGe7raEw-HjkzZabNvGO9yhQ87ZK.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
 :root {
   color-scheme: dark;
   --ink: #f8fafc;
@@ -14,6 +42,7 @@
   --amber: #f59e0b;
   --max-width: 1200px;
   --header-height: 76px;
+  --site-font: "Battambang", "Segoe UI Emoji", Inter, ui-sans-serif, system-ui, sans-serif;
   font-family:
     Inter,
     ui-sans-serif,
@@ -46,23 +75,11 @@ body {
 
 html body,
 html body * {
-  font-family:
-    "Battambang", "Segoe UI Emoji", Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--content-font, var(--site-font)) !important;
 }
 
-html[lang="km"] body,
-html[lang="km"] button {
-  font-family: "Battambang", Inter, ui-sans-serif, system-ui, sans-serif;
-}
-
-html[lang="km"] .brand strong,
-html[lang="km"] .brand small,
-html[lang="km"] .desktop-nav a,
-html[lang="km"] .hero-eyebrow,
-html[lang="km"] .role-line,
-html[lang="km"] .section-heading,
-html[lang="km"] .contact-layout {
-  font-family: "Battambang", Inter, ui-sans-serif, system-ui, sans-serif;
+html[lang="km"] body {
+  --content-font: "Battambang Khmer", var(--site-font);
 }
 
 html[lang="km"] .brand strong {
@@ -97,7 +114,9 @@ html[lang="km"] .heading-mask {
 }
 
 html[lang="km"] .hero h1 {
-  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  --content-font: var(--site-font);
+  --hero-title-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  --hero-title-scale: 0.85;
   letter-spacing: 0;
   line-height: 1.45;
   overflow-wrap: break-word;
@@ -131,8 +150,35 @@ html[lang="km"] .contact-layout h2 {
 
 html[lang="km"] .section-heading > p,
 html[lang="km"] .hero-summary,
-html[lang="km"] .contact-layout > div > p {
+html[lang="km"] .contact-layout > div > p,
+html[lang="km"] .case-study-grid dd,
+html[lang="km"] .feature-list li,
+html[lang="km"] .timeline-item li {
   line-height: 1.9;
+}
+
+html[lang="km"] :is(
+  .project-copy h3,
+  .private-project-copy h3,
+  .private-projects-heading h3,
+  .timeline-item h3,
+  .education-card h3
+) {
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+
+html[lang="km"] :is(
+  .profile-frame-top span:last-child,
+  .project-visual figcaption,
+  .case-study-grid dt,
+  .project-notes p strong,
+  .skills-row > p,
+  .contact-email span
+) {
+  font-size: 0.7rem;
+  letter-spacing: normal;
+  line-height: 1.65;
 }
 
 html[lang="km"] .button,
@@ -542,9 +588,11 @@ svg {
 }
 
 .hero h1 {
+  --hero-title-size: clamp(2.9rem, 5.3vw, 5rem);
+  --hero-title-scale: 0.7;
   max-width: 820px;
   margin: 0;
-  font-size: clamp(2.9rem, 5.3vw, 5rem);
+  font-size: calc(var(--hero-title-size) * var(--hero-title-scale));
   font-weight: 760;
   letter-spacing: -0.065em;
   line-height: 0.96;
@@ -2106,7 +2154,7 @@ svg {
   }
 
   .hero h1 {
-    font-size: clamp(2.7rem, 11vw, 4.5rem);
+    --hero-title-size: clamp(2.7rem, 11vw, 4.5rem);
   }
 
   .scroll-cue {
@@ -2200,7 +2248,7 @@ svg {
 
 @media (max-width: 560px) {
   html[lang="km"] .hero h1 {
-    font-size: 2.1rem;
+    --hero-title-size: 2.1rem;
     line-height: 1.52;
   }
 

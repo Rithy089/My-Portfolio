@@ -50,7 +50,6 @@ export const profile = {
   email: "sayrithy089@gmail.com",
   github: "https://github.com/Rithy089",
   linkedin: "https://www.linkedin.com/in/rithy-say-a59aa32a0/",
-  cv: "/CV.pdf",
   summary:
     "I build responsive, reliable web applications and connect polished interfaces to practical backend integrations, automation, and deployment workflows.",
 };
