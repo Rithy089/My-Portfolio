@@ -83,13 +83,15 @@ html[lang="km"] body {
 }
 
 html[lang="km"] .brand strong {
-  font-size: 0.78rem;
+  font-size: 1.125rem;
   letter-spacing: 0.02em;
   line-height: 1.45;
   white-space: nowrap;
 }
 
 html[lang="km"] .brand small {
+  color: var(--muted);
+  font-size: 0.875rem;
   letter-spacing: 0.03em;
   line-height: 1.5;
   white-space: nowrap;
@@ -1915,13 +1917,20 @@ svg {
   align-items: center;
   gap: 30px;
   margin: 0 auto;
-  color: var(--quiet);
-  font-size: 0.62rem;
+  padding-block: 24px;
+  color: var(--muted);
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
 .site-footer > div {
   display: grid;
+}
+
+.site-footer > div > span:first-child {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .site-footer p {
@@ -1931,7 +1940,6 @@ svg {
 
 .site-footer > a {
   justify-self: end;
-  color: var(--muted);
   transition: color 160ms ease;
 }
 
@@ -2277,7 +2285,7 @@ svg {
     width: min(calc(100% - 30px), var(--max-width));
   }
 
-  .brand small {
+  html[lang="en"] .brand small {
     display: none;
   }
 
